@@ -1,23 +1,92 @@
-IMKON
-Ish va Daromad platformasi
 
-Har bir inson uchun imkoniyat!
-Ish qidirish
-Qanday ish qidiryapsan?
- 
-Yo‘nalishni tanla
- Ishlarni qidirish
-Ish taklif qilish
-Ish nomi
- 
-Maosh
- 
-Ish haqida ma'lumot
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMKON - Ish va Daromad</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#172554}
+header{background:#0755b8;color:white;padding:25px 15px;text-align:center}
+header h1{font-size:32px;margin:5px}
+main{max-width:650px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;margin-bottom:18px;border-radius:12px;box-shadow:0 2px 10px #ddd}
+h2{color:#0755b8}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #bbb;border-radius:7px;font-size:16px}
+button{background:#0755b8;color:white;border:0;padding:13px 18px;border-radius:7px;font-size:16px;width:100%;margin-top:8px}
+.job{border:1px solid #ddd;padding:13px;margin:10px 0;border-radius:8px}
+footer{text-align:center;padding:20px;color:#555}
+</style>
+</head>
+<body>
 
- Taklifni joylash
-Mavjud ishlar
-Hozircha ishlar yo‘q.
-Bizning maqsadimiz
-IMKON — insonlarga qonuniy ish topish va xizmat taklif qilishda yordam beruvchi platforma.
+<header>
+<h1>IMKON</h1>
+<p>Ish va Daromad platformasi</p>
+<p>Har bir inson uchun imkoniyat!</p>
+</header>
 
-© 2026 IMKON
+<main>
+<section class="card">
+<h2>Ish qidirish</h2>
+<input id="search" placeholder="Qanday ish qidiryapsan?">
+<button onclick="searchJobs()">Ishlarni qidirish</button>
+</section>
+
+<section class="card">
+<h2>Ish taklif qilish</h2>
+<form id="jobForm">
+<input id="name" placeholder="Ish nomi" required>
+<input id="salary" placeholder="Maosh" required>
+<select id="category">
+<option>Yo‘nalishni tanla</option>
+<option>Qurilish</option>
+<option>IT</option>
+<option>Savdo</option>
+<option>Yetkazib berish</option>
+<option>Boshqa</option>
+</select>
+<textarea id="description" placeholder="Ish haqida ma’lumot" required></textarea>
+<button type="submit">Taklifni joylash</button>
+</form>
+</section>
+
+<section class="card">
+<h2>Mavjud ishlar</h2>
+<div id="jobs">Hozircha ishlar yo‘q.</div>
+</section>
+
+<section class="card">
+<h2>Bizning maqsadimiz</h2>
+<p>IMKON – insonlarga qonuniy ish topish va xizmat taklif qilishda yordam beruvchi platforma.</p>
+</section>
+</main>
+
+<footer>© 2026 IMKON</footer>
+
+<script>
+let jobs=[];
+function showJobs(list=jobs){
+document.getElementById('jobs').innerHTML=list.length
+?list.map(j=>`<div class="job"><h3>${j.name}</h3><p>${j.salary}</p><p>${j.category}</p><p>${j.description}</p></div>`).join('')
+:'Hozircha ishlar yo‘q.';
+}
+document.getElementById('jobForm').addEventListener('submit',function(e){
+e.preventDefault();
+jobs.push({
+name:document.getElementById('name').value,
+salary:document.getElementById('salary').value,
+category:document.getElementById('category').value,
+description:document.getElementById('description').value
+});
+showJobs();
+this.reset();
+});
+function searchJobs(){
+let q=document.getElementById('search').value.toLowerCase();
+showJobs(jobs.filter(j=>j.name.toLowerCase().includes(q)));
+}
+</script>
+</body>
+</html>
